@@ -16,9 +16,16 @@ class JobApplicationController extends Controller
     }
 
 
-    public function store(Request $request)
+    public function store(Job $job, Request $request)
     {
-        //
+        $job->jobApplications()->create([
+            'user_id' => $request->user()->id,
+            ...$request->validate([
+                'expected_salary' => 'required|min:1|max:1000000'
+            ])
+        ]);
+
+        return redirect()->route('jobs.show',$job,)->with('success','Job Application submitted');
     }
 
 
