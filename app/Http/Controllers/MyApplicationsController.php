@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\JobApplication;
 use Illuminate\Http\Request;
 
 class MyApplicationsController extends Controller
@@ -21,8 +22,11 @@ class MyApplicationsController extends Controller
 
 
 
-    public function destroy(string $id)
+    public function destroy(JobApplication $myJobApplication)
     {
-        //
+        $myJobApplication->delete();
+        return redirect()->back()->with(
+            'success','Job Application removed.'
+        );
     }
 }
