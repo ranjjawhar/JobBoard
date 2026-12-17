@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Job;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class JobApplicationController extends Controller
 {
@@ -12,12 +13,14 @@ class JobApplicationController extends Controller
 
     public function create(Job $job)
     {
+        Gate::authorize('apply', $job);
         return view('job_application.create',['job'=>$job]);
     }
 
 
     public function store(Job $job, Request $request)
     {
+        Gate::authorize('apply', $job);
         $job->jobApplications()->create([
             'user_id' => $request->user()->id,
             ...$request->validate([
