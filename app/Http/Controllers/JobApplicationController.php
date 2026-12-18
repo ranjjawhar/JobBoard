@@ -21,14 +21,14 @@ class JobApplicationController extends Controller
 
     public function store(Job $job, Request $request)
     {
-
+     Gate::authorize('apply', $job);
     $validateData = $request->validate(['expected_salary' => 'required|min:1|max:1000000',
         'cv' => 'required|file|mimes:pdf|max:2048'
     ]);
     $file = $request->file('cv');
     $path = $file->store('cvs', 'private');
 
-        Gate::authorize('apply', $job);
+
         $job->jobApplications()->create([
             'user_id' => $request->user()->id,
             'expected_salary' => $validateData['expected_salary'],
