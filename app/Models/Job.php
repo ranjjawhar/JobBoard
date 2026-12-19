@@ -12,8 +12,17 @@ use Illuminate\Database\Query\Builder as QueryBuilder;
 
 class Job extends Model
 {
+
     protected $table = 'job_listings';
     use HasFactory;
+    protected $fillable = [
+        'title',
+        'location',
+        'salary',
+        'description',
+        'experience',
+        'category'
+    ];
     public static array $experience = ['entry','intermediate','senior'];
     public static array $category = ['IT','Marketing','Sales','Finance'];
 

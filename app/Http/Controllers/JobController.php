@@ -20,7 +20,7 @@ class JobController extends Controller
             'category'
         );
 
-        return view('job.index', ['jobs' => Job::with('employer')->filter($filters)->get()]);    }
+        return view('job.index', ['jobs' => Job::with('employer')->latest()->filter($filters)->get()]);    }
 
     /**
      * Show the form for creating a new resource.

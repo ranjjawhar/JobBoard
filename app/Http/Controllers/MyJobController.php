@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Job;
+use Illuminate\Auth\Access\Gate;
 use Illuminate\Http\Request;
 
 class MyJobController extends Controller
@@ -9,9 +11,12 @@ class MyJobController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('my_job.index');
+        return view('my_job.index',[
+            'jobs' =>$request->user()->employer->jobs()
+            ->with('employer','jobApplications','jobApplications.user')->get()
+        ]);
     }
 
     /**
@@ -19,7 +24,7 @@ class MyJobController extends Controller
      */
     public function create()
     {
-        //
+        return view('my_job.create');
     }
 
     /**
@@ -27,7 +32,20 @@ class MyJobController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'location' => 'required|string|max:255',
+            'salary' => 'required|numeric|min:5000',
+            'description' => 'required|string',
+            'experience' => 'required|in:' . implode(',', Job::$experience),
+            'category' => 'required|in:' . implode(',', Job::$category)
+        ]);
+    $request->user()->employer->jobs()->create($validated);
+    return redirect()->route('my-jobs.index')
+    ->with('success','Job created successfully');
+
+
     }
 
     /**
