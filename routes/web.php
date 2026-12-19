@@ -5,6 +5,7 @@ use App\Http\Controllers\EmployerController;
 use App\Http\Controllers\JobApplicationController;
 use App\Http\Controllers\JobController;
 use App\Http\Controllers\MyApplicationsController;
+use App\Http\Controllers\MyJobController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('',fn()=>to_route('jobs.index'));
@@ -26,5 +27,7 @@ Route::resource('job.application', JobApplicationController::class)->only(['crea
 Route::resource('my-job-applications', MyApplicationsController::class)->only(['index','destroy']);
 
 Route::resource('employer',EmployerController::class)->only(['create','store']);
+
+Route::middleware('employer')->resource('my-jobs',MyJobController::class);
 
 });
