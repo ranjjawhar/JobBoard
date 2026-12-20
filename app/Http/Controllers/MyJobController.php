@@ -17,7 +17,8 @@ class MyJobController extends Controller
         Gate::authorize('viewAnyEmployer',Job::class);
         return view('my_job.index',[
             'jobs' =>$request->user()->employer->jobs()
-            ->with('employer','jobApplications','jobApplications.user')->get()
+            ->with('employer','jobApplications','jobApplications.user')
+            ->withTrashed()->get()
         ]);
     }
 
@@ -73,8 +74,9 @@ class MyJobController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Job $myJob)
     {
-        //
+        $myJob->delete();
+        return redirect()->route('my-jobs.index')->with('success','Job Deleted!');
     }
 }
